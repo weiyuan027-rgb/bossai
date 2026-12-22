@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>老板 AI 赋能 · 五大能力需求地图 V0.2</title>
+<style>
+:root{--bg:#f8f8f5;--paper:#fff;--ink:#171918;--muted:#73766f;--line:#dedfd9;--accent:#576f5c;--soft:#edf1eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:14px}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header{max-width:1510px;margin:auto;padding:28px 40px 16px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:700;display:flex;justify-content:space-between;text-transform:uppercase}h1{font-size:42px;letter-spacing:-.065em;margin:13px 0 8px;line-height:1.1}header p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}.hero{display:flex;justify-content:space-between;align-items:end;gap:30px}.stats{display:flex;gap:28px;flex-shrink:0}.stat{border-left:1px solid var(--line);padding-left:16px}.stat strong{font-size:29px;letter-spacing:-.05em;display:block;font-weight:600}.stat small{font-size:11px;color:var(--muted)}.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(248,248,245,.96);backdrop-filter:blur(16px);padding:12px 40px;border-block:1px solid var(--line)}.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tools button{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:9px 12px;font-size:12px;white-space:nowrap}.tools button.active{background:var(--ink);color:white;border-color:var(--ink)}.tools button:hover{border-color:var(--accent)}.search{width:200px;background:white;border:1px solid var(--line);padding:9px 12px;border-radius:6px;min-width:100px}.zoomlabel{min-width:43px;text-align:center;font-size:12px;color:var(--muted)}.mapbox{position:relative;overflow:auto;overscroll-behavior:contain;background:radial-gradient(#d9ddd5 .75px,transparent .75px) 0 0/21px 21px;min-height:400px;border-bottom:1px solid var(--line);max-width:100%;scrollbar-color:#c9cdc5 transparent}.mapdim{margin:auto;position:relative;overflow:hidden;min-width:100%}.stage{position:absolute;width:1260px;transform-origin:0 0;left:50%;top:0;display:flex;flex-direction:column;align-items:center;padding:26px 20px 26px}.root{width:350px;border-radius:9px;padding:17px 20px;background:#202622;color:#fff;text-align:center;position:relative;z-index:1;box-shadow:0 2px 14px #0001}.root .caption{font-size:10px;color:#b9c7bb;letter-spacing:.16em}.root b{display:block;margin-top:7px;font-size:19px}.root em{display:block;font-style:normal;font-size:11px;color:#d3dcd2;margin-top:6px}.branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;width:100%;position:relative;padding-top:43px;align-items:start}.branches:before{content:"";position:absolute;top:22px;left:10%;right:10%;height:1px;background:#a8b1a4}.branches:after{content:"";position:absolute;left:50%;top:0;width:1px;height:23px;background:#a8b1a4}.branch{position:relative;min-width:0}.branch:before{content:"";position:absolute;left:50%;height:21px;top:-21px;width:1px;background:#a8b1a4}.branchhead{display:block;text-align:left;width:100%;height:113px;background:#eceee9;border:1px solid #d1d6ce;border-radius:8px;padding:12px 13px;cursor:pointer;position:relative;box-shadow:0 1px 2px #00000006}.branchhead:hover{border-color:var(--accent)}.num{font-size:10px;letter-spacing:.13em;color:var(--accent);font-weight:700;display:flex;justify-content:space-between;align-items:center}.branchhead strong{display:block;font-size:17px;margin:5px 0 4px;letter-spacing:-.025em}.branchhead p{color:#666e64;font-size:11px;margin:0;line-height:1.5}.branchhead .toggle{font-size:17px;color:var(--accent)}.leaves{border-left:1px solid #aeb9ab;margin-left:10px;padding:13px 0 0 13px;display:flex;flex-direction:column;gap:10px}.leaf{position:relative;text-align:left;background:white;border:1px solid var(--line);padding:10px 11px 10px 12px;border-radius:6px;width:100%;min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:0 1px 2px #00000004}.leaf:before{content:"";position:absolute;left:-14px;width:13px;height:1px;background:#aeb9ab;top:50%}.leaf:last-child:after{content:"";position:absolute;left:-15px;top:calc(50% + 1px);bottom:-1px;width:2px;background:var(--bg)}.leaf .code{font-size:10px;color:#a0a79c;letter-spacing:.06em;display:block;margin-bottom:3px}.leaf b{font-weight:600;font-size:14px;letter-spacing:-.025em}.leaf .arr{font-size:14px;color:#9ca59a}.leaf:hover,.leaf.selected{border-color:#879e81;box-shadow:0 0 0 1px #879e8126}.leaf.marked{background:#f0f4ed;border-color:#a3b49d}.leaf.marked .arr{color:#476445}.leaf.dim{opacity:.25}.leaf.hidden{display:none}.collapsed .leaves{display:none}.summary{font-size:11px;color:var(--muted);padding:10px 14px;line-height:1.6}.detailBackdrop{position:fixed;inset:0;background:#17221e3d;z-index:9;opacity:0;visibility:hidden;transition:.18s}.detailBackdrop.open{visibility:visible;opacity:1}.drawer{position:fixed;z-index:10;right:0;top:0;bottom:0;width:min(440px,100%);background:white;padding:32px;overflow:auto;transform:translateX(105%);transition:.22s;box-shadow:-10px 0 45px #0001}.drawer.open{transform:none}.close{float:right;border:1px solid var(--line);background:white;border-radius:50%;height:35px;width:35px;font-size:19px}.drawer .eyebrow{display:block;margin:40px 0 16px}.drawer h2{font-size:28px;letter-spacing:-.04em;margin:0 0 12px}.drawer h3{font-size:12px;letter-spacing:.03em;margin:26px 0 8px;color:var(--accent)}.drawer p{font-size:15px;line-height:1.75;margin:0;color:#3b443b}.drawer .pain{background:var(--bg);padding:14px;border-radius:7px;font-size:13px}.drawer textarea{width:100%;height:112px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:6px;line-height:1.6}.drawer .mark{width:100%;background:#202622;color:white;border:0;padding:12px;border-radius:6px;margin-top:10px}.drawer .mark.on{background:#edf1eb;color:#3a553b;border:1px solid #a3b49d}.drawer small{display:block;color:var(--muted);line-height:1.6;margin-top:10px}.listview{max-width:1140px;margin:auto;padding:24px 32px;display:none}.listview.on{display:block}.listgroup{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}.listgroup h2{font-size:20px;margin:0 0 6px}.listgroup p{font-size:12px;color:var(--muted);line-height:1.6}.listgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.listgrid .leaf:before,.listgrid .leaf:after{display:none}.foot{max-width:1510px;margin:auto;padding:24px 40px 40px;display:grid;grid-template-columns:2fr 1fr;gap:24px;color:var(--muted);font-size:12px;line-height:1.7}.foot strong{color:var(--ink)}.foot div:last-child{text-align:right}.empty{text-align:center;padding:50px;color:var(--muted);display:none}.mobile-hint{display:none}
+@media(max-width:800px){header{padding:20px 18px 14px}h1{font-size:33px}.hero{display:block}.stats{margin-top:20px;gap:22px}.stat strong{font-size:23px}.toolbar{padding:10px 18px;flex-wrap:wrap;justify-content:start}.search{width:100%;min-width:150px}.mobile-hint{display:inline;font-size:11px;color:var(--muted)}.foot{padding:20px 18px;display:block}.foot div:last-child{text-align:left;margin-top:12px}.listview{padding:9px 18px}.listgroup{display:block}.listgrid{grid-template-columns:repeat(2,1fr)}.listgroup h2{font-size:19px}.drawer{padding:25px}.mapbox{min-height:320px}}
+ .modulebar{max-width:1510px;margin:auto;padding:0 40px 15px}.modulelabel{font-weight:650;font-size:13px;display:flex;align-items:baseline;gap:8px}.modulelabel span{color:var(--accent);font-size:16px}.modulelabel small{font-weight:400;color:var(--muted);margin-left:auto;font-size:11px}.modtabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px}.modtabs button{border:1px solid var(--line);border-radius:7px;padding:12px 16px;background:#fff;font-weight:600;font-size:13px;display:flex;gap:15px;align-items:center}.modtabs button small{font-weight:400;color:var(--muted);font-size:11px}.modtabs button.active{background:var(--soft);border-color:#879e81;color:#314434}.modtabs button.active small{color:#576f5c}.moduleinfo{font-size:12px;color:var(--muted)} @media(max-width:800px){.modulebar{padding:0 18px 12px}.modulelabel{flex-wrap:wrap}.modulelabel small{margin-left:0}.modtabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.modtabs button{padding:10px 9px;justify-content:space-between;gap:3px;font-size:12px}} </style>
+<header><div class="eyebrow"><span>老板 AI 赋能 / 需求研究</span><span>V0.2 · 行业需求验证底稿</span></div><div class="hero"><div><h1>五大能力需求地图</h1><p>提升中小企业主的个人综合竞争力。<br>统一的是工作方法，个性化的是应用。</p></div><div class="stats"><div class="stat"><strong>05</strong><small>核心能力</small></div><div class="stat"><strong id="demandCount">30</strong><small>当前模块需求</small></div><div class="stat"><strong id="markedCount">00</strong><small>当前重点验证</small></div></div></div></header>
+<section class="modulebar"><div class="modulelabel">通用能力底座 <span>+</span> 垂直行业模块 <small>原30项 + 新增60项 · 90项需求</small></div><div class="modtabs" id="modtabs"><button data-module="base" class="active">通用能力底座 <small>30</small></button><button data-module="food">餐饮 · 单店清餐 <small>20</small></button><button data-module="stay">民宿 · 酒店 <small>20</small></button><button data-module="design">广告 · 品牌与空间 <small>20</small></button></div><div class="moduleinfo" id="moduleinfo">五项能力 · 原 V0.1 需求原样保留</div></section><nav class="toolbar"><div class="tools"><button id="mapBtn" class="active">需求地图</button><button id="listBtn">需求列表</button><button id="markedBtn">仅重点</button><button id="expandBtn">全部展开</button><button id="exportBtn">导出讨论清单</button></div><div class="tools"><input id="search" class="search" placeholder="搜索需求 / 场景" aria-label="搜索需求"><span id="zoomControls" class="tools"><button id="minus" aria-label="缩小">−</button><span class="zoomlabel" id="zoomLabel">100%</span><button id="plus" aria-label="放大">＋</button><button id="fit">适应</button></span></div></nav>
+<main><div class="mapbox" id="mapbox"><div class="mapdim" id="mapdim"><div class="stage" id="stage"><div class="root"><div class="caption">核心目标 / CORE OBJECTIVE</div><b id="rootTitle">老板的专属 AI 生意助手</b><em id="rootSub">能记 · 能想 · 能做 · 能跟</em></div><div class="branches" id="branches"></div></div></div></div><section class="listview" id="listview"></section><div class="empty" id="empty">没有匹配的需求，试试其他关键词。</div></main>
+<footer class="foot"><div><strong>讨论顺序</strong>　能力 → 真实场景 → 用户需求 → 工程师解决方案 → 培训交付<br>当前为需求假设和验证场景，不代表已完成技术验证。具体平台、解决方案、课程编排与宣发待后续确认；不承诺经营结果。</div><div>点击节点查看具体需求、建议验证方法、讨论备注及重点。<br>标记和备注仅保存在当前浏览器，可导出讨论清单。</div></footer>
+<div class="detailBackdrop" id="backdrop"></div><aside class="drawer" id="drawer" role="dialog" aria-label="需求详情" aria-modal="true"><button class="close" id="close" aria-label="关闭">×</button><div class="eyebrow" id="detailCode"></div><h2 id="detailTitle"></h2><p class="pain" id="detailPain"></p><h3>具体需求</h3><p id="detailNeed"></p><h3>真实任务示例</h3><p id="detailExample"></p><div id="verticalDetail"><h3>对应通用需求</h3><p id="baseLinks"></p><h3>建议验证方法 <small style="display:inline">（未实测）</small></h3><p id="testMethod"></p></div><h3>讨论备注 / 待工程师核实</h3><textarea id="note" placeholder="例如：需要哪些资料？能否通过手机完成？哪些步骤需要人工确认？"></textarea><button class="mark" id="mark">标为重点验证</button><small>此处只是提出需求和记录讨论，不代表已解决或已纳入课程。</small></aside>
+<script>
+const baseMap=[
+ {name:"思考能力",tag:"把事情想清楚",pain:"没人商量、信息太杂、决策靠经验。",items:[
+ ["需求梳理","把口述的零碎想法整理成明确的需求、问题和行动清单。","老板用手机口述新店想法，整理出待确认问题、行动清单。"],
+ ["信息研究","搜集行业、产品、供应商、竞品信息并核对出处。","考察附近饮品品牌与相似门店，整理可查证的资料而非凭印象判断。"],
+ ["方案比较","比较选址、产品、供应商、装修或经营方案的利弊。","将两份装修报价按同一范围对比，列出差异和待核的项目。"],
+ ["商业策划","把新点子整理成商业逻辑、验证路径、风险清单。","把一个培训或门店想法整理成最小验证步骤，先判断是否值得继续。"],
+ ["沟通准备","见客户、谈合作、开会前梳理问题与谈判重点。","约工程师见面前，准备五项产品修改及要澄清的疑问。"],
+ ["独立复核","检查自己或别人提供的方案是否遗漏、矛盾或含不合理假设。","检查单店融资方案的租金口径、回本假设及资料来源。"]]},
+ {name:"执行能力",tag:"把想法变成东西",pain:"自己有想法，却受限于专业技能，做什么都要找人。",items:[
+ ["商务文案","产品介绍、报价说明、客户回复、合作提案。","将口述产品优势变成可修改的产品介绍和客户回复。"],
+ ["视觉物料","制作海报、菜单、价签、活动物料及简单品牌图形。","用门店的品牌素材制作一份节日活动海报初稿，不重新定义品牌。"],
+ ["商品展示","产品照片优化、场景展示图和上新配图。","根据已拍摄的餐饮产品照片准备上新展示图，保持真实商品信息。"],
+ ["日常办公","制作表格、报价单、PPT、PDF、会议纪要等。","把老板口述的费用整理成报价表和可发送的提案。"],
+ ["交互展示","将产品介绍或商业方案做成可以浏览、操作的网页。","像单店投资计划一样，用 HTML 展示预算和不同经营情景。"],
+ ["方案迭代","根据反馈调整局部内容，不反复从头制作。","门头只改文案，保留确认过的颜色、光效和构图。"]]},
+ {name:"量化能力",tag:"把生意算清楚",pain:"账目分散、看不清真实成本，凭感觉投入。",items:[
+ ["成本拆解","拆解单品成本、人工、租金、损耗和渠道费用。","用已有账单算每份出品及日常固定经营费用。"],
+ ["利润分析","区分营业额、实收、毛利、净利与现金流。","从实收和实际支出看门店真正留下的钱，避免口径混用。"],
+ ["投资测算","整理开店预算、资金用途、投入区间与回本周期。","参考象子茶铺测算思路，用自己的实际费用反推开店预算。"],
+ ["情景比较","模拟保守、基准、乐观假设下的经营结果。","对比不同日均实收下的预计回本周期和资金压力。"],
+ ["经营数据整理","将现有账单、表格整理成易读的图表。","整理每月销量、费用及单品表现，明确缺失数据。"],
+ ["可视化决策","改变租金、价格、销量或投资额，观察测算结果变化。","拉动投资额或日均实收滑块，查看预算与回本关系；不替老板决定投资。"]]},
+ {name:"管理能力",tag:"让事情持续推进",pain:"老板兼任多个岗位，事情多、容易忘，事事要亲自盯。",items:[
+ ["私人助理","每日计划、会议提醒与工作优先级。","晚上用语音梳理明天两件必做的事，安排会前提醒。"],
+ ["项目管理","将复杂任务拆成步骤，记录当前进度和下一步。","把门店筹备分成租约、设计、装修与开业准备，追踪每项状态。"],
+ ["会议跟进","口述会议结果，整理已确认、待办和待反馈问题。","见完合作方后把零碎纪要收成可转发的修改清单。"],
+ ["定时任务","定期整理信息、复盘经营数据或提醒合同节点。","定期梳理行业变化或提醒租约节点；实际能力待平台验证。"],
+ ["团队协作","整理交办事项、岗位分工、培训材料及检查表。","将门店日常开关店和服务流程写成简明员工检查表。"],
+ ["个人生活","安排运动、学习、休息和家庭时间，减少记忆负担。","把工作日程和个人运动、休息时间放进同一计划。"]]},
+ {name:"知识积累能力",tag:"让经验反复利用",pain:"企业资料零散、经验只存在老板脑子里，每次都要重新解释。",items:[
+ ["企业档案","品牌定位、店铺信息、产品、价格与客户画像。","建立一份自己的经营背景资料，创作前无需每次从头说明。"],
+ ["品牌素材库","Logo、字体、颜色、图片、参考风格与历史物料。","把已经确认的品牌标识及海报风格分类存档，后续反复调用。"],
+ ["经营知识库","常见问题、服务话术、供应商资料及经营经验。","分类整理客户常问的问题，形成便于查找的资料。"],
+ ["工作方法沉淀","将重复任务整理为可复用模板及操作流程。","把反复做品牌物料、提案或投资测算的流程变成模板。"],
+ ["个性化助手","逐步形成对老板偏好、行业特点及业务背景的理解。","建立自己的助手工作口径，仅用已获授权的资料。"],
+ ["迭代记录","保留重要决策、版本和反馈，从已有成果继续。","记录设计版本为什么修改，后续沿用已经确认的方案。"]]}
+];
+const modules={
+base:{label:"通用能力底座",short:"通用底座",prefix:"",count:30,info:"五项能力 · 原 V0.1 需求原样保留",root:"老板的专属 AI 生意助手",sub:"能记 · 能想 · 能做 · 能跟",groups:baseMap},
+food:{label:"餐饮｜单店 · 清餐",short:"餐饮",prefix:"餐",count:20,info:"验证对象：小型单门店 · 清餐 · 以店主手机发起任务为主",root:"单店餐饮生意助手",sub:"菜单 · 物料 · 经营账 · 日常运营",groups:[
+{pain:"菜单与经营决策依赖经验，客诉和评价散落。",items:[
+["菜单结构诊断","从现有菜单、单品销量和顾客反馈识别品类、规格及表达问题；不替店主决定上新下架。","老板拍一张菜单并导入最近30天销量，整理出滞销、热销和数据缺口。","用一份真实菜单与脱敏销售表，核对分析中的每项依据及未证实判断。","需求梳理、独立复核"],
+["商圈与同类调研","整理附近同类型门店、价格带、产品差异和营业场景。","选择三家同类店，以公开资料和现场记录做对照。","输出可追溯对照表，区分公开信息、现场观察、待核假设。","信息研究、方案比较"],
+["产品与组合评估","梳理主打品、套餐、搭配和定价方案，比较经营影响。","用现有出品记录评估增加两款套餐的可行性。","明确输入的成本、销量假设，避免把建议当成已实现业绩。","方案比较、商业策划"],
+["供应与合作准备","比较供应商报价、到货条件、最小起订量及售后问题。","把两份原料报价和配送条件放在一起，准备询价与确认清单。","同规格同单位比较，价格与税费来源注明；不自动采购。","方案比较、沟通准备"]]},
+{pain:"菜单、价签、产品图与活动物料常需外包，修改慢。",items:[
+["菜单与店内物料","根据现有菜品价格和品牌风格制作菜单、价签、桌牌或单页。","手机输入新品价格和素材，出一份可审阅的菜单改版。","核对原菜名、规格、价格、实际素材与可编辑性，不擅改商品信息。","视觉物料、方案迭代"],
+["商品视觉表达","优化真实产品照片、组合图和上新展示，保留真实食材、份量与特色。","用原始产品照片创作上新配图，避免虚构成品。","原图与成品对照，店主确认真实产品外观和品牌规范。","商品展示"],
+["营销文案与信息","针对既定活动，生成门店介绍、产品卖点、温馨提示与顾客回复草稿。","老板说出活动日期、价格、限制条件，形成可发布文案。","逐项核对活动规则和有效期限，发布前由店主确认。","商务文案"],
+["经营表单与文档","把口述的采购、交接、开店事项整理成可使用表格和清单。","用手机整理原料采购询价和每日盘点表。","表单字段完整，可导出并被员工实际使用。","日常办公"]]},
+{pain:"原料、损耗、人工、租金混在一起，难知道真正盈利。",items:[
+["单品成本卡","按原料用量、采购单价、净料率、包材及损耗估算每份成本。","用一款招牌产品的真实配方和采购价做成本卡。","与实测用量、账单核对；损耗单列，禁止重复扣减。","成本拆解"],
+["毛利与实收核算","核对销售实收、折扣、退款、渠道佣金、食材毛利及固定费用。","用一天或一周脱敏营业数据，形成简单损益分析。","与POS、结算账单对账；明确营业额和实收区别。","利润分析、经营数据整理"],
+["投入回本与保本","以装修、设备、租金押金、人工、营业天数及实际贡献毛利测算。","参考象子茶铺模型比较三档投入和日实收情景。","基础费用、付款时点、回本公式可追溯；不含未核实收入。","投资测算、情景比较"],
+["经营情景判断","比较销量、售价、原料涨价、外卖占比变化的影响。","输入销量/成本变动，查看经营结余和现金需求。","参数可调，基准/压力情景与计算表一致。","可视化决策"]]},
+{pain:"采购、备货、收档、排班和交接全靠老板盯。",items:[
+["每日门店计划","根据营业时段安排开店、备货、重点巡检及当日待办。","手机口述今天的预约和人员情况，形成开店待办。","店主核对时段及任务，不读取未经授权的员工数据。","私人助理、项目管理"],
+["库存与采购提醒","以已有库存和消耗记录整理补货、临期检查与待询价事项。","录入三种原料库存和计划销量，生成采购草稿。","实际库存复核；不自动下单，不替代食品安全管理。","定时任务、团队协作"],
+["员工交接与SOP","把口述操作整理成开收档、卫生检查、出品和异常处理清单。","老板描述工作流程，形成班前检查清单。","由负责人实地验证顺序、安全要求与员工理解程度。","团队协作、知识沉淀"],
+["营业复盘与跟进","整合当天问题、客户反馈、费用异常及下一步。","闭店后语音复盘，列已确认问题和次日行动。","只用已获授权数据，明确哪些信息需人工确认。","会议跟进、定时任务"]]},
+{pain:"配方、品牌文件、供应商和标准散在微信与老板脑中。",items:[
+["产品及配方档案","整理菜品、配料、出品规格、成本卡和过敏原等信息。","把已有配方与产品资料分类登记。","关键食材、过敏原及称量必须由门店核实。","企业档案、经营知识库"],
+["门店品牌资产库","整理Logo、色彩、风格、原图、菜单版本和活动规范。","把确认过的菜单和照片归档供后续创作使用。","不修改原件；确认授权、版本与素材出处。","品牌素材库"],
+["供应商与经营资料库","积累联系人、采购规格、报价历史、交付与质量记录。","录入两份供应报价，形成可检索采购档案。","区分历史报价和当前报价，敏感信息不公开。","经营知识库"],
+["经验与流程迭代","将反复出现的工作、问题与改进写成可复用模板。","记录一次菜单调整为什么做、结果如何及后续待验证点。","可回查原决策、时间和更新内容。","工作方法沉淀、迭代记录"]]}
+]},
+stay:{label:"民宿｜酒店",short:"民宿酒店",prefix:"宿",count:20,info:"验证对象：小型民宿 · 独立酒店 · 以已有房态/账单为输入",root:"民宿酒店生意助手",sub:"房源 · 客人 · 房态 · 服务经验",groups:[
+{pain:"市场变化、房型定位、客人反馈与价格判断缺乏整理。",items:[
+["客群与房型梳理","用自有房型资料、历史订单、脱敏评价分析住客偏好与实际优势。","从现有四种房型资料总结目标客群和卖点。","房型事实、评价来源与推断清楚区分。","需求梳理、独立复核"],
+["周边与价格调研","使用公开可查价格、住客评价及日期条件，建立同类型房源对照。","比较同一入住日、同一取消条件的公开价格。","只采用合法获准数据，注明日期及房型口径；不把查价当实际成交。","信息研究、方案比较"],
+["住宿体验诊断","归类入住、清洁、交通、隔音和服务反馈，分清普遍问题与个例。","将近期评论按问题类别归档并列改进优先级。","原评价可回查，避免过度推断或编造投诉。","需求梳理、独立复核"],
+["经营活动策划","从现有房型与服务条件梳理节日、长住或淡季方案及待确认事项。","老板说出元旦活动想法，列可执行与需核条件。","活动方案符合库存、价格与接待能力；不承诺转化。","商业策划、沟通准备"]]},
+{pain:"房源内容、节日图文和客人沟通需要反复写。",items:[
+["房源与产品文案","用实际设施、房型与地理信息写介绍、入住信息及不同渠道文案。","以房东口述和已核房型资料，修改一条房源介绍。","核实床型、人数、位置和设施，不虚构景观或服务。","商务文案"],
+["品牌与营销物料","用已授权的实景图片生成活动海报、社交配图和简单产品视觉。","从真实院落照片和节日活动规则制作海报。","活动内容及图片与实际房源一致。","视觉物料、商品展示"],
+["客户沟通与指南","整理咨询回复、入住须知、路线指引、当地旅行建议。","把常见咨询整理成不同场景下的回复草稿。","实际价格/路线/开放时间需核实，发给客人前确认。","商务文案、日常办公"],
+["房型展示与迭代","把房型、服务和照片做成可审阅的展示页或产品手册。","以真实房源资料制作一个手机友好的房型展示HTML。","核对链接及图片权限，引导用户自行确认，不自动发布。","交互展示、方案迭代"]]},
+{pain:"入住率、房价、平台结算与固定开支不能对应。",items:[
+["经营指标整理","把已获授权的订单、房态和结算表转成入住率、平均房价及客房收益视图。","用模拟或脱敏30天房态表生成趋势与空房分析。","房晚分母、取消、退款的定义清晰，与原表核对。","经营数据整理"],
+["渠道与真实收益","区分挂牌价、实收、渠道佣金、退款及客房变动成本。","核算一笔OTA订单和一笔直订的实际贡献。","按真实账单对账，禁止将挂牌价当实收。","利润分析、成本拆解"],
+["定价与入住情景","在不同入住率、房价、销售组合下测算收入和资金压力。","对比低/中/高三档日房价，并保持房量条件一致。","检查公式与输入假设；不承诺具体入住率。","情景比较、可视化决策"],
+["运营投入与回本","估算房屋、装修、布草、维护、租金、人力及周转资金。","把开业前后投入和实际经营周期拆成现金流。","租约与真实成本由店主核对，不作为投资保证。","投资测算"]]},
+{pain:"房态、入住、清洁、维护和回复待办分散。",items:[
+["房态与工作日程","用房态表及店主确认的预订信息安排入住、退房与清洁。","早晨读取手工导入的房态记录，列当日安排。","不承诺接入PMS或自动同步；资料更新时间明确。","私人助理、项目管理"],
+["客房交接与维护","形成清洁、布草、设施故障和待检查事项清单。","房东手机记录一处坏灯，形成处理与复查待办。","实地核对完成状态，隐私信息按最少必要原则处理。","团队协作、会议跟进"],
+["数据复盘与提醒","按店主选定节奏整理已授权订单趋势，提醒空房与管理事项。","每周读取一份导出表，生成待关注房型和行动点。","数据缺失时提示，定时读取和权限由工程师验证。","定时任务"],
+["营销项目跟进","追踪已定活动的素材、文案、确认、发布与反馈。","把宣传海报、活动文案和日期整理成进度表。","未授权不对外发布；所有素材版本可回查。","项目管理、会议跟进"]]},
+{pain:"房型事实、服务口径、素材和在地经验散落。",items:[
+["房型及设施知识库","记录真实房型、床型、面积、设施、规则与适住人数。","建立每个房型的资料卡，供生成内容引用。","面积、人数、设施及规则由房东确认，更新有记录。","企业档案"],
+["民宿品牌素材库","归档Logo、房源原图、配色、文案语气及已确认物料。","整理原始实景照和已确认海报，供后续调用。","尊重照片授权；区分实拍和生成示意。","品牌素材库"],
+["服务及在地知识库","整理接待流程、常见问题、交通、附近公共信息与紧急事项。","将已核入住说明和咨询答复变成知识卡。","注明需及时更新的内容，不储存非必要客人隐私。","经营知识库"],
+["经验与复盘记录","记录活动、客诉、房价方案和改进结果，形成可复用模板。","保留某次淡季活动假设、实际数据及后续修正。","仅使用已授权数据，区分真实结果与猜测。","工作方法沉淀、迭代记录"]]}
+]},
+design:{label:"广告｜品牌设计 · 空间设计",short:"广告设计",prefix:"设",count:20,info:"验证对象：品牌/广告服务商 · 小型设计团队 · 品牌与空间双场景",root:"广告设计生意助手",sub:"创意 · 交付 · 成本 · 项目资产",groups:[
+{pain:"甲方需求不完整、设计方向不统一，方案容易来回反复。",items:[
+["客户需求与项目边界","从语音、会议纪要、资料和参考图整理需求、目标、交付范围及待核问题。","把一次空间设计沟通拆成已确认、待确认及不得改动项。","能回查原始参考，区分客户决策和设计建议；不遗漏冲突。","需求梳理、沟通准备"],
+["品牌与设计研究","收集行业、用户、竞品视觉与文化语境，整理参考方向。","对新品牌整理定位假设和风格参考，而非直接复制竞品。","保留来源和授权条件；判断与证据分开。","信息研究、商业策划"],
+["空间方案比较","基于实测尺寸、业态、动线、照明和材料限制比较布局与设计方向。","对比同一底模两套空间方案及差异。","只使用真实尺寸基线；检查结构、净空与待现场复尺项。","方案比较、独立复核"],
+["提案与谈判准备","梳理创意 rationale、报价范围、设计取舍、客户可能疑问。","为一次客户提案整理三种方向的决策问题。","明确包含与不包含的服务，避免承诺不具备的交付。","商业策划、沟通准备"]]},
+{pain:"从创意到文案、视觉、模型、提案的交付跨度大。",items:[
+["品牌创意与文案","生成可审品牌命名、定位表达、Slogan、产品卖点和应用文案。","围绕壹饮襄思的茶饮空间表达，发散并比较短标语。","语义、字数、品牌方向由客户确认；名称权利另核。","商务文案"],
+["视觉与品牌应用","以确认的Logo、颜色、字体及参考风格制作海报、包装和应用图初稿。","根据已确认品牌素材做两套物料同版对比。","原标识不变形、文字校对、品牌一致性检查；使用有权素材。","视觉物料、商品展示"],
+["空间建模与展示","以实测尺寸与设计约束制作白模、材质展示、特定机位效果或交互模型。","用原有门店模型局部调整设计，再导出同机位对比。","锁定几何/视角，核毫米尺寸；效果图与专业施工签发严格分开。","交互展示、方案迭代"],
+["提案及交接文档","将审定图片、数据和说明整理成报价、PDF/PPT、HTML提案或交接包。","合并客户选定效果图与材料工艺意向，形成审阅提案。","校文字及链接，标明工程假设和复尺要求；不把效果图当施工图。","日常办公、交互展示"]]},
+{pain:"项目报价受工时、修改轮次、外包成本影响，利润难核。",items:[
+["项目报价拆分","分解策略、视觉、空间、渲染、外包、修改服务及差旅费用。","把一份客户需求转成模块报价和明确的交付范围。","计价单位、税项、范围及不含内容由负责人核对。","成本拆解"],
+["工时及项目损益","整理真实投入工时、人工成本、外包、材料和收款，估算项目贡献。","从已有项目记录统计不同阶段费用和实际毛利。","用真实工时和成本凭据，不虚构效率或利润。","利润分析、经营数据整理"],
+["装修方案成本初算","根据实际设计及复尺资料拆分材料、人工、设备和未报价项。","对比两种门头材料的工程预算差额。","仅估算，不作为下单施工依据；关键数量待工地与供应商确认。","成本拆解、情景比较"],
+["现金流与资源情景","按签约、阶段收款、尾款和付费节点模拟不同项目组合的资金压力。","比较两份项目的报价/投入节点与回款期。","应收不等于到账，现金流与假设可追溯。","投资测算、可视化决策"]]},
+{pain:"审稿、版本、客户确认和团队交接容易失控。",items:[
+["项目任务总控","跟踪需求、提案、审稿、修改、交付、回款的状态及下一步。","用手机口述今天每个客户项目的进展，整理项目看板。","已确认和待审核清楚区分；到点提醒能力待技术验证。","项目管理、私人助理"],
+["审稿与版本锁定","记录客户反馈、唯一版本基线、修改范围、不得改动项及核查结果。","像门头改字任务一样，仅改指定区域，保留原图。","能对照旧版、记录修改，并提示未核内容。","会议跟进、团队协作"],
+["交付及工程协同","整理源文件、效果图、尺寸、材料意向、施工复核及待补资料。","从已确认空间方案生成交付清单与现场复尺问题。","任何施工放线、承载、电气与报批由相应专业人员核证。","团队协作、会议跟进"],
+["客户跟进与回款提醒","管理待回复、客户反馈、阶段款、合同节点和交付依赖。","把三个项目的待确认、付款节点与下次回看放在一起。","合同金额和付款状态核实后提醒，不自动催款或对外发信。","定时任务、私人助理"]]},
+{pain:"客户素材、品牌规范、空间模型、设计方法散落且版本不明。",items:[
+["客户与品牌档案","沉淀客户定位、VI、品牌语气、已授权素材及审批边界。","整理客户的原Logo、标准色、字体和定稿物料。","来源、授权、定稿版本与保密要求明确。","企业档案、品牌素材库"],
+["空间与测量档案","保留现场照片、尺寸图、原模型、已确认材料、机位和复尺记录。","用一个项目档案关联每张效果图的基准模型。","实测/估测/效果意向分别标注；旧版不覆盖。","企业档案、迭代记录"],
+["设计工作方法库","将品牌调研、出案、白模、渲染、审稿、交接流程沉淀成模板。","记录一次从需求到提案的可复用流程。","节点要求可解释并可跨项目复用；不照搬客户私密资产。","工作方法沉淀"],
+["作品与复盘知识库","归纳真实项目的设计决策、修改原因、交付质量与反馈。","做一份已完成项目复盘，找可改进的重复劳动。","区分可公开案例与仅内部授权内容；保留原记录。","经营知识库、个性化助手"]]}
+]}
+};
+for(const [k,m] of Object.entries(modules)){if(k!=="base")m.groups=m.groups.map((g,i)=>({...g,name:baseMap[i].name,tag:baseMap[i].tag}));m.count=m.groups.reduce((n,g)=>n+g.items.length,0)}
+let moduleKey="base", map=modules.base.groups;
+
+const $=id=>document.getElementById(id);let state={};try{state=JSON.parse(localStorage.getItem('bossAiMap-v01')||'{}')}catch{};let collapsed=new Set(),onlyMarked=false,view=window.innerWidth<700?'list':'map',scale=1,selected=null,priorFocus=null;
+const id=(i,j,k=moduleKey)=>(modules[k].prefix?modules[k].prefix+'-':'')+String(i+1).padStart(2,'0')+'.'+String(j+1).padStart(2,'0');function save(){try{localStorage.setItem('bossAiMap-v01',JSON.stringify(state))}catch{}$('markedCount').textContent=String(map.flatMap((g,i)=>g.items.map((_,j)=>id(i,j))).filter(k=>state[k]?.mark).length).padStart(2,'0')}
+function leaf(i,j){let k=id(i,j), b=document.createElement('button');b.className='leaf'+(state[k]?.mark?' marked':'');b.dataset.i=i;b.dataset.j=j;b.setAttribute('aria-label',map[i].items[j][0]);b.innerHTML='<span><span class="code">'+k+'</span><b>'+map[i].items[j][0]+'</b></span><span class="arr">'+(state[k]?.mark?'★':'↗')+'</span>';b.onclick=()=>open(i,j);return b}
+function render(){const module=modules[moduleKey];$('demandCount').textContent=String(module.count).padStart(2,'0');$('moduleinfo').textContent=module.info;$('rootTitle').textContent=module.root;$('rootSub').textContent=module.sub;document.querySelectorAll('[data-module]').forEach(b=>{b.classList.toggle('active',b.dataset.module===moduleKey);b.setAttribute('aria-pressed',b.dataset.module===moduleKey)});const q=$('search').value.trim().toLowerCase();let matches=0;$('branches').replaceChildren();$('listview').replaceChildren();map.forEach((g,i)=>{const branch=document.createElement('div');branch.className='branch'+(collapsed.has(i)?' collapsed':'');const h=document.createElement('button');h.className='branchhead';h.setAttribute('aria-expanded',!collapsed.has(i));h.innerHTML='<div class="num"><span>0'+(i+1)+' / '+g.tag+'</span><span class="toggle">'+(collapsed.has(i)?'+':'−')+'</span></div><strong>'+g.name+'</strong><p>'+g.pain+'</p>';h.onclick=()=>{collapsed.has(i)?collapsed.delete(i):collapsed.add(i);render()};branch.append(h);const leaves=document.createElement('div');leaves.className='leaves';const list=document.createElement('div');list.className='listgroup';const head=document.createElement('div');head.innerHTML='<span class="num">0'+(i+1)+' / '+g.tag+'</span><h2>'+g.name+'</h2><p>'+g.pain+'</p>';const grid=document.createElement('div');grid.className='listgrid';let groupMatches=0;g.items.forEach((item,j)=>{let key=id(i,j), ok=(!q||[...item,g.name,g.tag,g.pain,state[key]?.note||''].join(' ').toLowerCase().includes(q))&&(!onlyMarked||state[key]?.mark);let b=leaf(i,j);if(!ok)b.classList.add('dim');else{matches++;groupMatches++;grid.append(leaf(i,j))}leaves.append(b)});branch.append(leaves);if(collapsed.has(i)){const sum=document.createElement('div');sum.className='summary';sum.textContent='已收起 · '+g.items.length+' 项需求';branch.append(sum)}if((q||onlyMarked)&&!groupMatches)branch.style.opacity=.45;$('branches').append(branch);if(groupMatches){list.append(head,grid);$('listview').append(list)}});$('empty').style.display=matches===0?'block':'none';$('expandBtn').textContent=collapsed.size===5?'全部展开':collapsed.size===0?'全部收起':'全部展开';$('mapBtn').classList.toggle('active',view==='map');$('listBtn').classList.toggle('active',view==='list');$('markedBtn').classList.toggle('active',onlyMarked);$('markedBtn').textContent=view==='map'?'重点高亮':'仅重点';$('mapbox').style.display=view==='map'?'block':'none';$('listview').classList.toggle('on',view==='list');$('zoomControls').style.display=view==='map'?'flex':'none';$('expandBtn').style.display=view==='map'?'inline-block':'none';save();requestAnimationFrame(geometry)}
+function geometry(){let box=$('mapbox');if(view!=='map')return;const w=1260*scale;let stage=$('stage');stage.style.transform='scale('+scale+')';stage.style.left=Math.max(0,(box.clientWidth-w)/2)+'px';$('mapdim').style.width=Math.max(w,box.clientWidth)+'px';$('mapdim').style.height=Math.ceil(stage.offsetHeight*scale)+'px';$('zoomLabel').textContent=Math.round(scale*100)+'%'}
+function fit(){scale=Math.max(.62,Math.min(1.14,($('mapbox').clientWidth-12)/1260));geometry();$('mapbox').scrollLeft=0}
+function open(i,j){selected=[i,j];let k=id(i,j),g=map[i],item=g.items[j];priorFocus=document.activeElement;$('detailCode').textContent=k+' / '+g.name+' · '+g.tag;$('detailTitle').textContent=item[0];$('detailPain').textContent='痛点：'+g.pain;$('detailNeed').textContent=item[1];$('detailExample').textContent=item[2];$('verticalDetail').style.display=moduleKey==='base'?'none':'block';$('baseLinks').textContent=item[4]||'';$('testMethod').textContent=item[3]||'';$('note').value=state[k]?.note||'';updateMark();$('drawer').classList.add('open');$('backdrop').classList.add('open');$('close').focus()}
+function updateMark(){if(!selected)return;let key=id(...selected),on=!!state[key]?.mark;$('mark').textContent=on?'★ 已标记 · 取消重点':'标为重点验证';$('mark').classList.toggle('on',on);$('mark').setAttribute('aria-pressed',on)}
+function close(){if(selected){let k=id(...selected);state[k]={...state[k],note:$('note').value};selected=null;save();render()}$('drawer').classList.remove('open');$('backdrop').classList.remove('open');if(priorFocus?.isConnected)priorFocus.focus()}
+$('note').oninput=()=>{if(selected){let k=id(...selected);state[k]={...state[k],note:$('note').value};save()}};$('mark').onclick=()=>{let key=id(...selected);state[key]={...state[key],mark:!state[key]?.mark,note:$('note').value};save();updateMark()};$('close').onclick=close;$('backdrop').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});$('mapBtn').onclick=()=>{view='map';render();requestAnimationFrame(fit)};$('listBtn').onclick=()=>{view='list';render()};$('markedBtn').onclick=()=>{onlyMarked=!onlyMarked;render()};$('search').oninput=()=>{if($('search').value.trim())collapsed.clear();render()};$('expandBtn').onclick=()=>{if(collapsed.size===0)[0,1,2,3,4].forEach(i=>collapsed.add(i));else collapsed.clear();render()};$('plus').onclick=()=>{scale=Math.min(1.6,scale+.12);geometry()};$('minus').onclick=()=>{scale=Math.max(.45,scale-.12);geometry()};$('fit').onclick=fit;window.addEventListener('resize',()=>{if(view==='map')geometry()});
+$('exportBtn').onclick=()=>{let t='# 老板 AI 赋能｜五大能力需求地图 V0.2\n\n通用底座 + 垂直行业模块；仅讨论需求及建议验证方法，不承诺课程功能或商业结果。\n';let keys=onlyMarked?[moduleKey]:Object.keys(modules);keys.forEach(key=>{let m=modules[key];t+='\n# '+m.label+'\n'+m.info+'\n';m.groups.forEach((g,i)=>{t+='\n## '+g.name+'｜'+g.tag+'\n痛点：'+g.pain+'\n';g.items.forEach((item,j)=>{let k=id(i,j,key),r=state[k]||{};if(onlyMarked&&!r.mark)return;t+='\n- '+k+' '+item[0]+(r.mark?'【重点验证】':'')+'：'+item[1]+'\n  场景：'+item[2]+(item[3]?'\n  建议验证：'+item[3]+'\n  对应通用需求：'+item[4]:'')+(r.note?'\n  备注：'+r.note:'')+'\n'})})});let u=URL.createObjectURL(new Blob([t],{type:'text/markdown;charset=utf-8'}));let a=document.createElement('a');a.href=u;a.download='五大能力需求讨论清单_V0.2.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+document.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>{if(selected)close();moduleKey=b.dataset.module;map=modules[moduleKey].groups;collapsed.clear();$('search').value='';onlyMarked=false;render();if(view==='map')requestAnimationFrame(fit)});
+render();if(view==='map')requestAnimationFrame(fit);
+</script></html>
